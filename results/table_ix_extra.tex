@@ -1,0 +1,28 @@
+\begin{table*}[!t]
+\centering
+\scriptsize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Model & \multicolumn{2}{c}{Mumtaz2016} & \multicolumn{2}{c}{EEGMMIDB} \\
+ & Bal.Acc & ROC-AUC & Bal.Acc & ROC-AUC \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Task-specific (trained from scratch)}} \\
+EEGNet & $\mathbf{0.867}\pm0.037$ & $\mathbf{0.969}\pm0.006$ & $0.680\pm0.016$ & $0.748\pm0.007$ \\
+EEGConformer & $0.781\pm0.005$ & $0.908\pm0.076$ & $\mathbf{0.730}\pm0.012$ & $\mathbf{0.811}\pm0.010$ \\
+ST-Transformer & $0.792\pm0.013$ & $0.872\pm0.047$ & $0.688\pm0.011$ & $0.759\pm0.003$ \\
+SPaRCNet & $0.792\pm0.043$ & $0.920\pm0.054$ & $0.660\pm0.006$ & $0.726\pm0.010$ \\
+ContraWR & $0.783\pm0.023$ & $0.916\pm0.002$ & $0.514\pm0.008$ & $0.521\pm0.009$ \\
+CNN-Transformer & $0.756\pm0.013$ & $0.923\pm0.012$ & $0.509\pm0.024$ & $0.506\pm0.015$ \\
+FFCL & $0.758\pm0.024$ & $0.898\pm0.009$ & $0.624\pm0.017$ & $0.669\pm0.023$ \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Foundation models (fine-tuned from released weights)}} \\
+BIOT & $0.833\pm0.027$ & $0.931\pm0.007$ & $0.496\pm0.005$ & $0.503\pm0.005$ \\
+LaBraM-Base & $0.773\pm0.001$ & $0.905\pm0.050$ & $0.644\pm0.121$ & $0.700\pm0.152$ \\
+CBraMod & $0.755\pm0.013$ & $0.905\pm0.028$ & $0.658\pm0.011$ & $0.715\pm0.016$ \\
+REVE-Base & $0.772\pm0.000$ & $0.883\pm0.034$ & $0.658\pm0.028$ & $0.723\pm0.024$ \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Ours}} \\
+DiffEEG V2 & $0.794\pm0.009$ & $0.926\pm0.006$ & $0.627\pm0.014$ & $0.659\pm0.018$ \\
+\bottomrule
+\end{tabular}
+\end{table*}

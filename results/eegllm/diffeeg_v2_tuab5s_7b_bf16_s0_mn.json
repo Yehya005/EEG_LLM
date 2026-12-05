@@ -1,0 +1,223 @@
+{
+  "tag": "diffeeg_v2_tuab5s_7b_bf16_s0_mn",
+  "args": {
+    "encoder": "diffeeg_v2",
+    "task": "tuab5s",
+    "size": "7b",
+    "precision": "bf16",
+    "ptq": "nf4",
+    "seed": 0,
+    "epochs": 2.0,
+    "batch": 32,
+    "lr": 0.0001,
+    "lr_proj": 0.001,
+    "rank": 16,
+    "evals": 8,
+    "match_norm": true,
+    "smoke": false,
+    "variant": "mn"
+  },
+  "llm": "Qwen2.5-7B-Instruct",
+  "n": {
+    "train": 20000,
+    "val": 4000,
+    "test": 10000
+  },
+  "lora_params": 40370176,
+  "best_val": 0.606416096782349,
+  "history": [
+    {
+      "step": 156,
+      "loss": 0.6894195079803467,
+      "val": 0.5128104876552642
+    },
+    {
+      "step": 312,
+      "loss": 0.6918281316757202,
+      "val": 0.52802287922887
+    },
+    {
+      "step": 468,
+      "loss": 0.682859480381012,
+      "val": 0.5106053873166969
+    },
+    {
+      "step": 625,
+      "loss": 0.6912788152694702,
+      "val": 0.5553862038940102
+    },
+    {
+      "step": 781,
+      "loss": 0.72279953956604,
+      "val": 0.5857108347747674
+    },
+    {
+      "step": 937,
+      "loss": 0.6271090507507324,
+      "val": 0.59578607775967
+    },
+    {
+      "step": 1093,
+      "loss": 0.7311113476753235,
+      "val": 0.6060602499030361
+    },
+    {
+      "step": 1250,
+      "loss": 0.6951595544815063,
+      "val": 0.606416096782349
+    }
+  ],
+  "threshold": 0.5195201635360718,
+  "probe": {
+    "accuracy": 0.7258,
+    "balanced_accuracy": 0.724431217488252,
+    "roc_auc": 0.7997914035430025,
+    "pr_auc": 0.7801725153472455,
+    "f1_pos": 0.7044621685708127,
+    "f1_weighted": 0.7258398019612557,
+    "f1_macro": 0.7243631491986688,
+    "precision": 0.702946870294687,
+    "sensitivity": 0.7059840138258803,
+    "specificity": 0.7428784211506237
+  },
+  "probe_C": 1.0,
+  "conditions": {
+    "real": {
+      "accuracy": 0.5707,
+      "balanced_accuracy": 0.5594073555128055,
+      "roc_auc": 0.593411248707333,
+      "pr_auc": 0.5487677810541939,
+      "f1_pos": 0.46756790276571997,
+      "f1_weighted": 0.5603755586667534,
+      "f1_macro": 0.553964901370294,
+      "precision": 0.5489225393127548,
+      "sensitivity": 0.4072153812918557,
+      "specificity": 0.7115993297337554
+    },
+    "noise": {
+      "accuracy": 0.4892,
+      "balanced_accuracy": 0.49210225787504713,
+      "roc_auc": 0.4887665727938366,
+      "pr_auc": 0.4533350874434426,
+      "f1_pos": 0.490524635946539,
+      "f1_weighted": 0.4890980027664988,
+      "f1_macro": 0.4891965469686575,
+      "precision": 0.45562349453400036,
+      "sensitivity": 0.5312162454093756,
+      "specificity": 0.4529882703407187
+    },
+    "mismatch": {
+      "accuracy": 0.5113,
+      "balanced_accuracy": 0.49969343214777007,
+      "roc_auc": 0.49844272621113705,
+      "pr_auc": 0.46035325358516666,
+      "f1_pos": 0.3940483570985741,
+      "f1_weighted": 0.4995797478021448,
+      "f1_macro": 0.4922902028475694,
+      "precision": 0.46245634458672874,
+      "sensitivity": 0.3432706848131346,
+      "specificity": 0.6561161794824055
+    },
+    "none": {
+      "accuracy": 0.5371,
+      "balanced_accuracy": 0.5,
+      "roc_auc": 0.5,
+      "pr_auc": 0.4629,
+      "f1_pos": 0.0,
+      "f1_weighted": 0.37535151909439857,
+      "f1_macro": 0.34942424045280074,
+      "precision": 0.0,
+      "sensitivity": 0.0,
+      "specificity": 1.0
+    },
+    "base_none": {
+      "accuracy": 0.5371,
+      "balanced_accuracy": 0.5,
+      "roc_auc": 0.5,
+      "pr_auc": 0.4629,
+      "f1_pos": 0.0,
+      "f1_weighted": 0.37535151909439857,
+      "f1_macro": 0.34942424045280074,
+      "precision": 0.0,
+      "sensitivity": 0.0,
+      "specificity": 1.0
+    }
+  },
+  "primary": "roc_auc",
+  "G": {
+    "noise": 0.10464467591349635,
+    "mismatch": 0.09496852249619592,
+    "none": 0.09341124870733297
+  },
+  "L": -0.20638015483566952,
+  "ptq": {
+    "precision": "nf4",
+    "conditions": {
+      "real": {
+        "accuracy": 0.5706,
+        "balanced_accuracy": 0.5574639156324627,
+        "roc_auc": 0.5917372321749518,
+        "pr_auc": 0.5474497951212752,
+        "f1_pos": 0.4506141248720573,
+        "f1_weighted": 0.5563994392699858,
+        "f1_macro": 0.5490923546225027,
+        "precision": 0.5525572638845309,
+        "sensitivity": 0.38042773817239145,
+        "specificity": 0.734500093092534
+      },
+      "noise": {
+        "accuracy": 0.4958,
+        "balanced_accuracy": 0.4937697183119269,
+        "roc_auc": 0.4893690297047034,
+        "pr_auc": 0.4539416170827696,
+        "f1_pos": 0.46132478632478635,
+        "f1_weighted": 0.4961304954694428,
+        "f1_macro": 0.4937263029368293,
+        "precision": 0.45635172268019447,
+        "sensitivity": 0.46640743141067187,
+        "specificity": 0.5211320052131819
+      },
+      "mismatch": {
+        "accuracy": 0.5142,
+        "balanced_accuracy": 0.5007516784710574,
+        "roc_auc": 0.49979989831214316,
+        "pr_auc": 0.46102543721694944,
+        "f1_pos": 0.37845445240532244,
+        "f1_weighted": 0.49813425150758983,
+        "f1_macro": 0.4898674100503303,
+        "precision": 0.46407279573266397,
+        "sensitivity": 0.31950745301360983,
+        "specificity": 0.681995903928505
+      },
+      "none": {
+        "accuracy": 0.5371,
+        "balanced_accuracy": 0.5,
+        "roc_auc": 0.5,
+        "pr_auc": 0.4629,
+        "f1_pos": 0.0,
+        "f1_weighted": 0.37535151909439857,
+        "f1_macro": 0.34942424045280074,
+        "precision": 0.0,
+        "sensitivity": 0.0,
+        "specificity": 1.0
+      },
+      "base_none": {
+        "accuracy": 0.5371,
+        "balanced_accuracy": 0.5,
+        "roc_auc": 0.5,
+        "pr_auc": 0.4629,
+        "f1_pos": 0.0,
+        "f1_weighted": 0.37535151909439857,
+        "f1_macro": 0.34942424045280074,
+        "precision": 0.0,
+        "sensitivity": 0.0,
+        "specificity": 1.0
+      }
+    },
+    "G": {
+      "noise": 0.10236820247024836,
+      "mismatch": 0.09193733386280861,
+      "none": 0.09173723217495178
+    }
+  }
+}

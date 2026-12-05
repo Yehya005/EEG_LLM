@@ -1,0 +1,491 @@
+{
+  "model": "reve",
+  "dataset": "tuab5s",
+  "seed": 2,
+  "params": 69352450,
+  "params_backbone": 69189120,
+  "protocol": "fine-tuned from released weights (authors' recipe)",
+  "recipe": {
+    "view": "labram",
+    "stages": [
+      {
+        "name": "linear_probe",
+        "trainable": "head",
+        "lr": 0.005,
+        "wd": 0.01,
+        "batch": 16,
+        "epochs": 20,
+        "patience": 5,
+        "warmup": 3,
+        "dropout": 0.1,
+        "opt": "adamw_reve",
+        "warmup_kind": "exp10",
+        "sched": "plateau",
+        "mixup": true,
+        "clip": 2.0
+      },
+      {
+        "name": "fine_tune",
+        "trainable": "all",
+        "lr": 0.0001,
+        "wd": 0.01,
+        "batch": 16,
+        "epochs": 50,
+        "patience": 10,
+        "warmup": 5,
+        "dropout": 0.3,
+        "opt": "adamw_reve",
+        "warmup_kind": "exp10",
+        "sched": "plateau",
+        "mixup": true,
+        "clip": 2.0
+      }
+    ]
+  },
+  "selection": "val AUROC",
+  "threshold": 0.42560526728630066,
+  "best_stage": "fine_tune",
+  "best_epoch": 49,
+  "best_val": 0.999226935,
+  "n": {
+    "train": 100000,
+    "val": 20000,
+    "test": 50000
+  },
+  "classes": [
+    "normal",
+    "abnormal"
+  ],
+  "metrics": {
+    "accuracy": 0.78702,
+    "balanced_accuracy": 0.7826457184030068,
+    "roc_auc": 0.849523419596453,
+    "pr_auc": 0.850465816845218,
+    "f1_pos": 0.7587612985071246,
+    "f1_weighted": 0.7860349902105981,
+    "f1_macro": 0.7840568760469813,
+    "precision": 0.7937719215091478,
+    "sensitivity": 0.7267086135821219,
+    "specificity": 0.8385828232238917
+  },
+  "metrics_thr05": {
+    "accuracy": 0.78794,
+    "balanced_accuracy": 0.7810756128306062,
+    "roc_auc": 0.849523419596453,
+    "pr_auc": 0.850465816845218,
+    "f1_pos": 0.7508517987640106,
+    "f1_weighted": 0.7856589106598411,
+    "f1_macro": 0.7831344104277376,
+    "precision": 0.8188294382943829,
+    "sensitivity": 0.6932957257539596,
+    "specificity": 0.8688554999072529
+  },
+  "ci95": {
+    "accuracy": [
+      0.78318,
+      0.7906215
+    ],
+    "balanced_accuracy": [
+      0.7788809557912866,
+      0.7864112832922634
+    ],
+    "roc_auc": [
+      0.8461173863372807,
+      0.8528766121549618
+    ],
+    "pr_auc": [
+      0.8462346703387406,
+      0.8546156263411498
+    ],
+    "f1_pos": [
+      0.7542188095671335,
+      0.7631912408675451
+    ],
+    "f1_weighted": [
+      0.7821608856029824,
+      0.7897130429614064
+    ],
+    "f1_macro": [
+      0.7802791885437561,
+      0.7878663018444337
+    ],
+    "precision": [
+      0.7880943360255646,
+      0.7988406769051483
+    ],
+    "sensitivity": [
+      0.7213033901269797,
+      0.7321493717606266
+    ],
+    "specificity": [
+      0.834063478693221,
+      0.8426652075775427
+    ]
+  },
+  "confusion": [
+    [
+      22604,
+      4351
+    ],
+    [
+      6298,
+      16747
+    ]
+  ],
+  "history": [
+    {
+      "stage": "linear_probe",
+      "epoch": 0,
+      "val": 0.826712605,
+      "loss": 0.8138860008406639
+    },
+    {
+      "stage": "linear_probe",
+      "epoch": 1,
+      "val": 0.82886706,
+      "loss": 2.008484716157317
+    },
+    {
+      "stage": "linear_probe",
+      "epoch": 2,
+      "val": 0.837145985,
+      "loss": 2.7493668617010116
+    },
+    {
+      "stage": "linear_probe",
+      "epoch": 3,
+      "val": 0.877139745,
+      "loss": 0.9032572121202945
+    },
+    {
+      "stage": "linear_probe",
+      "epoch": 4,
+      "val": 0.86073489,
+      "loss": 0.6642139357876777
+    },
+    {
+      "stage": "linear_probe",
+      "epoch": 5,
+      "val": 0.8588408599999999,
+      "loss": 0.6576571490073204
+    },
+    {
+      "stage": "linear_probe",
+      "epoch": 6,
+      "val": 0.8660414999999999,
+      "loss": 0.6618850008571148
+    },
+    {
+      "stage": "linear_probe",
+      "epoch": 7,
+      "val": 0.8763548099999999,
+      "loss": 0.6645094757676124
+    },
+    {
+      "stage": "linear_probe",
+      "epoch": 8,
+      "val": 0.86213484,
+      "loss": 0.660153935687542
+    },
+    {
+      "stage": "fine_tune",
+      "epoch": 0,
+      "val": 0.917446085,
+      "loss": 0.582350947945118
+    },
+    {
+      "stage": "fine_tune",
+      "epoch": 1,
+      "val": 0.9329384950000001,
+      "loss": 0.5367592793822289
+    },
+    {
+      "stage": "fine_tune",
+      "epoch": 2,
+      "val": 0.95419398,
+      "loss": 0.5267720532906055
+    },
+    {
+      "stage": "fine_tune",
+      "epoch": 3,
+      "val": 0.9369482000000001,
+      "loss": 0.5371049047839641
+    },
+    {
+      "stage": "fine_tune",
+      "epoch": 4,
+      "val": 0.9583593550000001,
+      "loss": 0.49057384805083276
+    },
+    {
+      "stage": "fine_tune",
+      "epoch": 5,
+      "val": 0.97533991,
+      "loss": 0.45300221067428587
+    },
+    {
+      "stage": "fine_tune",
+      "epoch": 6,
+      "val": 0.9864309949999999,
+      "loss": 0.4219506272995472
+    },
+    {
+      "stage": "fine_tune",
+      "epoch": 7,
+      "val": 0.9919730999999999,
+      "loss": 0.4006874037992954
+    },
+    {
+      "stage": "fine_tune",
+      "epoch": 8,
+      "val": 0.993352495,
+      "loss": 0.3887573752486706
+    },
+    {
+      "stage": "fine_tune",
+      "epoch": 9,
+      "val": 0.994880365,
+      "loss": 0.3719562536633015
+    },
+    {
+      "stage": "fine_tune",
+      "epoch": 10,
+      "val": 0.9961345199999999,
+      "loss": 0.36520869026720526
+    },
+    {
+      "stage": "fine_tune",
+      "epoch": 11,
+      "val": 0.99632722,
+      "loss": 0.36199232135355475
+    },
+    {
+      "stage": "fine_tune",
+      "epoch": 12,
+      "val": 0.9967812549999999,
+      "loss": 0.35531274922430517
+    },
+    {
+      "stage": "fine_tune",
+      "epoch": 13,
+      "val": 0.997042825,
+      "loss": 0.3551060831385851
+    },
+    {
+      "stage": "fine_tune",
+      "epoch": 14,
+      "val": 0.99713619,
+      "loss": 0.35376422889649867
+    },
+    {
+      "stage": "fine_tune",
+      "epoch": 15,
+      "val": 0.99664563,
+      "loss": 0.3490277911877632
+    },
+    {
+      "stage": "fine_tune",
+      "epoch": 16,
+      "val": 0.9969145500000001,
+      "loss": 0.3506895990937948
+    },
+    {
+      "stage": "fine_tune",
+      "epoch": 17,
+      "val": 0.9972999499999999,
+      "loss": 0.3450791951429844
+    },
+    {
+      "stage": "fine_tune",
+      "epoch": 18,
+      "val": 0.99785868,
+      "loss": 0.3450250714558363
+    },
+    {
+      "stage": "fine_tune",
+      "epoch": 19,
+      "val": 0.9981805100000001,
+      "loss": 0.34202893698096276
+    },
+    {
+      "stage": "fine_tune",
+      "epoch": 20,
+      "val": 0.997758105,
+      "loss": 0.34194413559138775
+    },
+    {
+      "stage": "fine_tune",
+      "epoch": 21,
+      "val": 0.99780193,
+      "loss": 0.3421946178227663
+    },
+    {
+      "stage": "fine_tune",
+      "epoch": 22,
+      "val": 0.997709815,
+      "loss": 0.3381533832466602
+    },
+    {
+      "stage": "fine_tune",
+      "epoch": 23,
+      "val": 0.99790126,
+      "loss": 0.3366729270803928
+    },
+    {
+      "stage": "fine_tune",
+      "epoch": 24,
+      "val": 0.9982335349999999,
+      "loss": 0.3393250534492731
+    },
+    {
+      "stage": "fine_tune",
+      "epoch": 25,
+      "val": 0.998428145,
+      "loss": 0.33802148302495477
+    },
+    {
+      "stage": "fine_tune",
+      "epoch": 26,
+      "val": 0.9978633750000001,
+      "loss": 0.3379183705073595
+    },
+    {
+      "stage": "fine_tune",
+      "epoch": 27,
+      "val": 0.9984163599999999,
+      "loss": 0.3311396812260151
+    },
+    {
+      "stage": "fine_tune",
+      "epoch": 28,
+      "val": 0.998614355,
+      "loss": 0.3296161684948206
+    },
+    {
+      "stage": "fine_tune",
+      "epoch": 29,
+      "val": 0.9979025950000002,
+      "loss": 0.3316024615961313
+    },
+    {
+      "stage": "fine_tune",
+      "epoch": 30,
+      "val": 0.9983116799999999,
+      "loss": 0.33349299372434615
+    },
+    {
+      "stage": "fine_tune",
+      "epoch": 31,
+      "val": 0.997894115,
+      "loss": 0.3326586973249912
+    },
+    {
+      "stage": "fine_tune",
+      "epoch": 32,
+      "val": 0.9973312900000001,
+      "loss": 0.33114598803043366
+    },
+    {
+      "stage": "fine_tune",
+      "epoch": 33,
+      "val": 0.9979223950000001,
+      "loss": 0.3288539777839184
+    },
+    {
+      "stage": "fine_tune",
+      "epoch": 34,
+      "val": 0.998009165,
+      "loss": 0.33000474053025247
+    },
+    {
+      "stage": "fine_tune",
+      "epoch": 35,
+      "val": 0.9988970250000001,
+      "loss": 0.3192514361447096
+    },
+    {
+      "stage": "fine_tune",
+      "epoch": 36,
+      "val": 0.99892457,
+      "loss": 0.31586201833218336
+    },
+    {
+      "stage": "fine_tune",
+      "epoch": 37,
+      "val": 0.9989800700000001,
+      "loss": 0.31536902009904383
+    },
+    {
+      "stage": "fine_tune",
+      "epoch": 38,
+      "val": 0.998955425,
+      "loss": 0.31484175152093175
+    },
+    {
+      "stage": "fine_tune",
+      "epoch": 39,
+      "val": 0.99896968,
+      "loss": 0.3145929439201951
+    },
+    {
+      "stage": "fine_tune",
+      "epoch": 40,
+      "val": 0.99902977,
+      "loss": 0.31349734240472316
+    },
+    {
+      "stage": "fine_tune",
+      "epoch": 41,
+      "val": 0.99898298,
+      "loss": 0.31462673038482664
+    },
+    {
+      "stage": "fine_tune",
+      "epoch": 42,
+      "val": 0.9990678550000001,
+      "loss": 0.31019133124500514
+    },
+    {
+      "stage": "fine_tune",
+      "epoch": 43,
+      "val": 0.999015055,
+      "loss": 0.31120299776554106
+    },
+    {
+      "stage": "fine_tune",
+      "epoch": 44,
+      "val": 0.9989162749999999,
+      "loss": 0.30997608248651026
+    },
+    {
+      "stage": "fine_tune",
+      "epoch": 45,
+      "val": 0.99892458,
+      "loss": 0.3095156864631176
+    },
+    {
+      "stage": "fine_tune",
+      "epoch": 46,
+      "val": 0.99891348,
+      "loss": 0.31134226864397524
+    },
+    {
+      "stage": "fine_tune",
+      "epoch": 47,
+      "val": 0.99902977,
+      "loss": 0.3060068468445539
+    },
+    {
+      "stage": "fine_tune",
+      "epoch": 48,
+      "val": 0.9991026350000001,
+      "loss": 0.30515147927194836
+    },
+    {
+      "stage": "fine_tune",
+      "epoch": 49,
+      "val": 0.999226935,
+      "loss": 0.30246695547997954
+    }
+  ]
+}

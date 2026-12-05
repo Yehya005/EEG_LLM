@@ -1,0 +1,183 @@
+{
+  "model": "biot",
+  "dataset": "tuev",
+  "seed": 2,
+  "params": 3188248,
+  "params_backbone": 3186706,
+  "class_weights": false,
+  "protocol": "fine-tuned from released weights (authors' recipe)",
+  "recipe": {
+    "view": "biot",
+    "stages": [
+      {
+        "name": "train",
+        "opt": "adam",
+        "lr": 0.001,
+        "wd": 1e-05,
+        "batch": 256,
+        "epochs": 50,
+        "warmup": 0,
+        "warmup_kind": "linear",
+        "sched": "cosine",
+        "patience": 8,
+        "trainable": "all",
+        "mixup": false,
+        "clip": 1.0
+      }
+    ]
+  },
+  "selection": "val balanced accuracy",
+  "threshold": 0.5,
+  "best_stage": "train",
+  "best_epoch": 0,
+  "best_val": 0.6029351507714327,
+  "n": {
+    "train": 75621,
+    "val": 8311,
+    "test": 29421
+  },
+  "classes": [
+    "spsw",
+    "gped",
+    "pled",
+    "eyem",
+    "artf",
+    "bckg"
+  ],
+  "metrics": {
+    "accuracy": 0.713911831684851,
+    "balanced_accuracy": 0.5067845520562364,
+    "cohen_kappa": 0.4950633518752846,
+    "f1_weighted": 0.7330622939965944,
+    "f1_macro": 0.4723391686973694
+  },
+  "metrics_thr05": null,
+  "ci95": {
+    "accuracy": [
+      0.7083027429387172,
+      0.7187748546956255
+    ],
+    "balanced_accuracy": [
+      0.49597497037777866,
+      0.517106295585335
+    ],
+    "cohen_kappa": [
+      0.48660742942598095,
+      0.5028537972111111
+    ],
+    "f1_weighted": [
+      0.7277462653938616,
+      0.7377334402201391
+    ],
+    "f1_macro": [
+      0.4619950142269681,
+      0.4816081062828041
+    ]
+  },
+  "confusion": [
+    [
+      2,
+      111,
+      185,
+      8,
+      5,
+      256
+    ],
+    [
+      4,
+      2194,
+      1758,
+      0,
+      441,
+      280
+    ],
+    [
+      40,
+      143,
+      1074,
+      0,
+      428,
+      313
+    ],
+    [
+      0,
+      0,
+      41,
+      162,
+      23,
+      103
+    ],
+    [
+      3,
+      3,
+      18,
+      21,
+      1598,
+      561
+    ],
+    [
+      458,
+      542,
+      590,
+      78,
+      2004,
+      15974
+    ]
+  ],
+  "history": [
+    {
+      "stage": "train",
+      "epoch": 0,
+      "val": 0.6029351507714327,
+      "loss": 0.2667100769735999
+    },
+    {
+      "stage": "train",
+      "epoch": 1,
+      "val": 0.5728855089430054,
+      "loss": 0.10479740547174114
+    },
+    {
+      "stage": "train",
+      "epoch": 2,
+      "val": 0.5511584478186888,
+      "loss": 0.08825748735817812
+    },
+    {
+      "stage": "train",
+      "epoch": 3,
+      "val": 0.569424227535562,
+      "loss": 0.07618183616106793
+    },
+    {
+      "stage": "train",
+      "epoch": 4,
+      "val": 0.5693073404947258,
+      "loss": 0.06783284304379407
+    },
+    {
+      "stage": "train",
+      "epoch": 5,
+      "val": 0.5532460305773906,
+      "loss": 0.06126100088832742
+    },
+    {
+      "stage": "train",
+      "epoch": 6,
+      "val": 0.5037064225848974,
+      "loss": 0.05343801708797277
+    },
+    {
+      "stage": "train",
+      "epoch": 7,
+      "val": 0.5596143937223629,
+      "loss": 0.05202204661159697
+    },
+    {
+      "stage": "train",
+      "epoch": 8,
+      "val": 0.5434849659922395,
+      "loss": 0.048126434332738485
+    }
+  ]
+}

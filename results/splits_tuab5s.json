@@ -1,0 +1,27 @@
+{
+  "dataset": "tuab5s",
+  "seed": 0,
+  "classes": [
+    "normal",
+    "abnormal"
+  ],
+  "n": {
+    "train": 100000,
+    "val": 20000,
+    "test": 50000
+  },
+  "per_class": {
+    "train": [
+      50000,
+      50000
+    ],
+    "val": [
+      10000,
+      10000
+    ],
+    "test": [
+      26955,
+      23045
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "dataset": "mumtaz_matched",
+  "seed": 0,
+  "classes": [
+    "healthy",
+    "mdd"
+  ],
+  "n": {
+    "train": 5040,
+    "val": 560,
+    "test": 1483
+  },
+  "per_class": {
+    "train": [
+      2499,
+      2541
+    ],
+    "val": [
+      278,
+      282
+    ],
+    "test": [
+      660,
+      823
+    ]
+  }
+}

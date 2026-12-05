@@ -1,0 +1,213 @@
+{
+  "model": "eegnet",
+  "dataset": "tuev",
+  "seed": 0,
+  "params": 5302,
+  "params_backbone": 5302,
+  "class_weights": false,
+  "protocol": "trained from scratch (authors' recipe)",
+  "recipe": {
+    "view": "diffeeg",
+    "stages": [
+      {
+        "name": "train",
+        "opt": "adamw",
+        "lr": 0.001,
+        "wd": 0.0001,
+        "batch": 128,
+        "epochs": 50,
+        "warmup": 3,
+        "warmup_kind": "linear",
+        "sched": "cosine",
+        "patience": 8,
+        "trainable": "all",
+        "mixup": false,
+        "clip": 1.0
+      }
+    ]
+  },
+  "selection": "val balanced accuracy",
+  "threshold": 0.5,
+  "best_stage": "train",
+  "best_epoch": 5,
+  "best_val": 0.3007320609955377,
+  "n": {
+    "train": 75621,
+    "val": 8311,
+    "test": 29421
+  },
+  "classes": [
+    "spsw",
+    "gped",
+    "pled",
+    "eyem",
+    "artf",
+    "bckg"
+  ],
+  "metrics": {
+    "accuracy": 0.694503925767309,
+    "balanced_accuracy": 0.21639514349908884,
+    "cohen_kappa": 0.1582773043927549,
+    "f1_weighted": 0.6039477750268493,
+    "f1_macro": 0.22306356058097232
+  },
+  "metrics_thr05": null,
+  "ci95": {
+    "accuracy": [
+      0.6890647836579313,
+      0.6996065735359097
+    ],
+    "balanced_accuracy": [
+      0.2126075307280454,
+      0.22031468884187402
+    ],
+    "cohen_kappa": [
+      0.14981714361452161,
+      0.1663385900283608
+    ],
+    "f1_weighted": [
+      0.596800670573141,
+      0.6104587846898345
+    ],
+    "f1_macro": [
+      0.21659383454908612,
+      0.22965948192632626
+    ]
+  },
+  "confusion": [
+    [
+      0,
+      196,
+      41,
+      0,
+      0,
+      330
+    ],
+    [
+      0,
+      726,
+      55,
+      0,
+      33,
+      3863
+    ],
+    [
+      0,
+      78,
+      225,
+      0,
+      7,
+      1688
+    ],
+    [
+      0,
+      1,
+      0,
+      6,
+      0,
+      322
+    ],
+    [
+      0,
+      17,
+      1,
+      2,
+      52,
+      2132
+    ],
+    [
+      0,
+      2,
+      110,
+      0,
+      110,
+      19424
+    ]
+  ],
+  "history": [
+    {
+      "stage": "train",
+      "epoch": 0,
+      "val": 0.16989720998531574,
+      "loss": 1.2616812027106852
+    },
+    {
+      "stage": "train",
+      "epoch": 1,
+      "val": 0.16989720998531574,
+      "loss": 0.6959484906014749
+    },
+    {
+      "stage": "train",
+      "epoch": 2,
+      "val": 0.1848202625538108,
+      "loss": 0.5429246851448285
+    },
+    {
+      "stage": "train",
+      "epoch": 3,
+      "val": 0.21875334576693883,
+      "loss": 0.4553733845130872
+    },
+    {
+      "stage": "train",
+      "epoch": 4,
+      "val": 0.21258013681458401,
+      "loss": 0.40720751126438887
+    },
+    {
+      "stage": "train",
+      "epoch": 5,
+      "val": 0.3007320609955377,
+      "loss": 0.3805936401930906
+    },
+    {
+      "stage": "train",
+      "epoch": 6,
+      "val": 0.23577235772357721,
+      "loss": 0.3623491449881408
+    },
+    {
+      "stage": "train",
+      "epoch": 7,
+      "val": 0.22680777909100677,
+      "loss": 0.34359934028174915
+    },
+    {
+      "stage": "train",
+      "epoch": 8,
+      "val": 0.22519985978719315,
+      "loss": 0.33088657931756166
+    },
+    {
+      "stage": "train",
+      "epoch": 9,
+      "val": 0.2803100623540798,
+      "loss": 0.32658161893486976
+    },
+    {
+      "stage": "train",
+      "epoch": 10,
+      "val": 0.2617682644142158,
+      "loss": 0.3112092581467103
+    },
+    {
+      "stage": "train",
+      "epoch": 11,
+      "val": 0.23087281974141327,
+      "loss": 0.30733053905226415
+    },
+    {
+      "stage": "train",
+      "epoch": 12,
+      "val": 0.23577235772357721,
+      "loss": 0.2975145446294445
+    },
+    {
+      "stage": "train",
+      "epoch": 13,
+      "val": 0.26289561563001196,
+      "loss": 0.2949728697790938
+    }
+  ]
+}

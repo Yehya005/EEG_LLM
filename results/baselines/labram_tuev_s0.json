@@ -1,0 +1,232 @@
+{
+  "model": "labram",
+  "dataset": "tuev",
+  "seed": 0,
+  "params": 5821142,
+  "params_backbone": 5819936,
+  "class_weights": false,
+  "protocol": "fine-tuned from released weights (authors' recipe)",
+  "recipe": {
+    "view": "labram",
+    "stages": [
+      {
+        "name": "train",
+        "opt": "adamw",
+        "lr": 0.0005,
+        "wd": 0.05,
+        "batch": 64,
+        "epochs": 50,
+        "warmup": 5,
+        "warmup_kind": "linear",
+        "sched": "cosine",
+        "patience": 8,
+        "trainable": "all",
+        "mixup": false,
+        "clip": 1.0,
+        "layer_decay": 0.65
+      }
+    ]
+  },
+  "selection": "val balanced accuracy",
+  "threshold": 0.5,
+  "best_stage": "train",
+  "best_epoch": 8,
+  "best_val": 0.6961656262253402,
+  "n": {
+    "train": 75621,
+    "val": 8311,
+    "test": 29421
+  },
+  "classes": [
+    "spsw",
+    "gped",
+    "pled",
+    "eyem",
+    "artf",
+    "bckg"
+  ],
+  "metrics": {
+    "accuracy": 0.7504503585874036,
+    "balanced_accuracy": 0.6177371165769849,
+    "cohen_kappa": 0.538419945713263,
+    "f1_weighted": 0.765064980720126,
+    "f1_macro": 0.5427723228255084
+  },
+  "metrics_thr05": null,
+  "ci95": {
+    "accuracy": [
+      0.7452831310968355,
+      0.7551765745555895
+    ],
+    "balanced_accuracy": [
+      0.6099385568977157,
+      0.6256381657064891
+    ],
+    "cohen_kappa": [
+      0.5300079634583545,
+      0.5471592105622219
+    ],
+    "f1_weighted": [
+      0.7598607273620335,
+      0.7698467553254963
+    ],
+    "f1_macro": [
+      0.5336907778777926,
+      0.5513080882252672
+    ]
+  },
+  "confusion": [
+    [
+      103,
+      91,
+      214,
+      0,
+      52,
+      107
+    ],
+    [
+      125,
+      2832,
+      315,
+      37,
+      199,
+      1169
+    ],
+    [
+      436,
+      132,
+      1112,
+      29,
+      114,
+      175
+    ],
+    [
+      0,
+      0,
+      0,
+      324,
+      0,
+      5
+    ],
+    [
+      48,
+      7,
+      54,
+      56,
+      1183,
+      856
+    ],
+    [
+      746,
+      378,
+      444,
+      333,
+      1220,
+      16525
+    ]
+  ],
+  "history": [
+    {
+      "stage": "train",
+      "epoch": 0,
+      "val": 0.48306042517142417,
+      "loss": 0.9351057807183891
+    },
+    {
+      "stage": "train",
+      "epoch": 1,
+      "val": 0.6063672920930387,
+      "loss": 0.2633099284537206
+    },
+    {
+      "stage": "train",
+      "epoch": 2,
+      "val": 0.6198942591250428,
+      "loss": 0.1428147642711567
+    },
+    {
+      "stage": "train",
+      "epoch": 3,
+      "val": 0.6519792760735958,
+      "loss": 0.1105310839323278
+    },
+    {
+      "stage": "train",
+      "epoch": 4,
+      "val": 0.6600775080185898,
+      "loss": 0.09255178867260454
+    },
+    {
+      "stage": "train",
+      "epoch": 5,
+      "val": 0.6260522192248174,
+      "loss": 0.08207743272457783
+    },
+    {
+      "stage": "train",
+      "epoch": 6,
+      "val": 0.6714046012367253,
+      "loss": 0.07499669599832784
+    },
+    {
+      "stage": "train",
+      "epoch": 7,
+      "val": 0.6379284185045164,
+      "loss": 0.06862059112750214
+    },
+    {
+      "stage": "train",
+      "epoch": 8,
+      "val": 0.6961656262253402,
+      "loss": 0.06288609667846762
+    },
+    {
+      "stage": "train",
+      "epoch": 9,
+      "val": 0.6291886757261234,
+      "loss": 0.060673099236053615
+    },
+    {
+      "stage": "train",
+      "epoch": 10,
+      "val": 0.625325642961248,
+      "loss": 0.05371072649151192
+    },
+    {
+      "stage": "train",
+      "epoch": 11,
+      "val": 0.6125003632345382,
+      "loss": 0.0537543378820476
+    },
+    {
+      "stage": "train",
+      "epoch": 12,
+      "val": 0.6145560069025425,
+      "loss": 0.05056825885046463
+    },
+    {
+      "stage": "train",
+      "epoch": 13,
+      "val": 0.627790992426547,
+      "loss": 0.0476653077352544
+    },
+    {
+      "stage": "train",
+      "epoch": 14,
+      "val": 0.6207202988109349,
+      "loss": 0.04528726517701347
+    },
+    {
+      "stage": "train",
+      "epoch": 15,
+      "val": 0.6399885588709623,
+      "loss": 0.044758777671148976
+    },
+    {
+      "stage": "train",
+      "epoch": 16,
+      "val": 0.6444722466305466,
+      "loss": 0.04506688465107838
+    }
+  ]
+}

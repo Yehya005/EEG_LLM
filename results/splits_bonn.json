@@ -1,0 +1,27 @@
+{
+  "dataset": "bonn",
+  "seed": 0,
+  "classes": [
+    "normal",
+    "seizure"
+  ],
+  "n": {
+    "train": 360,
+    "val": 40,
+    "test": 100
+  },
+  "per_class": {
+    "train": [
+      288,
+      72
+    ],
+    "val": [
+      32,
+      8
+    ],
+    "test": [
+      80,
+      20
+    ]
+  }
+}

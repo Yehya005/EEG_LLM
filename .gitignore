@@ -1,0 +1,20 @@
+# Large or third-party material stays on the cluster, not in the GitHub mirror.
+store/
+logs/
+__pycache__/
+# model weights, cached features, predictions (large; TUH-derived data is not redistributable)
+*.npz
+*.npy
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.out
+*.log
+# laptop smoke tests, not real results
+*_smoke.json
+# superseded runs
+_old_*/
+# local cluster settings and lab-only diagnostics
+site.env
+check_access.sh

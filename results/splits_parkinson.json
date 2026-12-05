@@ -1,0 +1,27 @@
+{
+  "dataset": "parkinson",
+  "seed": 0,
+  "classes": [
+    "control",
+    "pd"
+  ],
+  "n": {
+    "train": 3303,
+    "val": 740,
+    "test": 676
+  },
+  "per_class": {
+    "train": [
+      1188,
+      2115
+    ],
+    "val": [
+      220,
+      520
+    ],
+    "test": [
+      238,
+      438
+    ]
+  }
+}

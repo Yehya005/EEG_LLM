@@ -1,0 +1,27 @@
+{
+  "dataset": "tuep",
+  "seed": 0,
+  "classes": [
+    "no_epilepsy",
+    "epilepsy"
+  ],
+  "n": {
+    "train": 8400,
+    "val": 1800,
+    "test": 1800
+  },
+  "per_class": {
+    "train": [
+      4200,
+      4200
+    ],
+    "val": [
+      900,
+      900
+    ],
+    "test": [
+      900,
+      900
+    ]
+  }
+}

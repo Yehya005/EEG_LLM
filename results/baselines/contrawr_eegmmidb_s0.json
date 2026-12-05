@@ -1,0 +1,193 @@
+{
+  "model": "contrawr",
+  "dataset": "eegmmidb",
+  "seed": 0,
+  "params": 1571554,
+  "params_backbone": 1571554,
+  "class_weights": true,
+  "protocol": "trained from scratch (authors' recipe)",
+  "recipe": {
+    "view": "biot",
+    "stages": [
+      {
+        "name": "train",
+        "opt": "adam",
+        "lr": 0.001,
+        "wd": 1e-05,
+        "batch": 256,
+        "epochs": 50,
+        "warmup": 0,
+        "warmup_kind": "linear",
+        "sched": "cosine",
+        "patience": 8,
+        "trainable": "all",
+        "mixup": false,
+        "clip": 1.0
+      }
+    ]
+  },
+  "selection": "val AUROC",
+  "threshold": 0.4584699869155884,
+  "best_stage": "train",
+  "best_epoch": 3,
+  "best_val": 0.5606287425149701,
+  "n": {
+    "train": 3014,
+    "val": 335,
+    "test": 792
+  },
+  "classes": [
+    "left_fist",
+    "right_fist"
+  ],
+  "metrics": {
+    "accuracy": 0.523989898989899,
+    "balanced_accuracy": 0.5121017156862745,
+    "roc_auc": 0.5310170292075164,
+    "pr_auc": 0.524046857657252,
+    "f1_pos": 0.19616204690831557,
+    "f1_weighted": 0.4360791117500842,
+    "f1_macro": 0.42902272749003223,
+    "precision": 0.5411764705882353,
+    "sensitivity": 0.11979166666666667,
+    "specificity": 0.9044117647058824
+  },
+  "metrics_thr05": {
+    "accuracy": 0.5151515151515151,
+    "balanced_accuracy": 0.5,
+    "roc_auc": 0.5310170292075164,
+    "pr_auc": 0.524046857657252,
+    "f1_pos": 0.0,
+    "f1_weighted": 0.3503030303030303,
+    "f1_macro": 0.34,
+    "precision": 0.0,
+    "sensitivity": 0.0,
+    "specificity": 1.0
+  },
+  "ci95": {
+    "accuracy": [
+      0.48863636363636365,
+      0.5606060606060606
+    ],
+    "balanced_accuracy": [
+      0.49047831891114974,
+      0.5351008842320436
+    ],
+    "roc_auc": [
+      0.48935919201584877,
+      0.5704958749287736
+    ],
+    "pr_auc": [
+      0.4735592672510085,
+      0.578386757495011
+    ],
+    "f1_pos": [
+      0.15020655080828227,
+      0.24343017566846825
+    ],
+    "f1_weighted": [
+      0.39601424682884645,
+      0.4786702585520748
+    ],
+    "f1_macro": [
+      0.398946571352197,
+      0.46219241518537657
+    ],
+    "precision": [
+      0.4343181818181818,
+      0.6527916666666667
+    ],
+    "sensitivity": [
+      0.08970386057492015,
+      0.15281588159302115
+    ],
+    "specificity": [
+      0.8753241990283555,
+      0.933669043571244
+    ]
+  },
+  "confusion": [
+    [
+      369,
+      39
+    ],
+    [
+      338,
+      46
+    ]
+  ],
+  "history": [
+    {
+      "stage": "train",
+      "epoch": 0,
+      "val": 0.5489913031080695,
+      "loss": 0.8808741840449247
+    },
+    {
+      "stage": "train",
+      "epoch": 1,
+      "val": 0.5425755631593955,
+      "loss": 0.8303259177641436
+    },
+    {
+      "stage": "train",
+      "epoch": 2,
+      "val": 0.5201382948388936,
+      "loss": 0.7838041240518744
+    },
+    {
+      "stage": "train",
+      "epoch": 3,
+      "val": 0.5606287425149701,
+      "loss": 0.7362995527007363
+    },
+    {
+      "stage": "train",
+      "epoch": 4,
+      "val": 0.4823388936412888,
+      "loss": 0.7208865122361616
+    },
+    {
+      "stage": "train",
+      "epoch": 5,
+      "val": 0.44748003992015967,
+      "loss": 0.7128760056062178
+    },
+    {
+      "stage": "train",
+      "epoch": 6,
+      "val": 0.46029369831765043,
+      "loss": 0.7072645371610468
+    },
+    {
+      "stage": "train",
+      "epoch": 7,
+      "val": 0.48914670658682635,
+      "loss": 0.698701495474035
+    },
+    {
+      "stage": "train",
+      "epoch": 8,
+      "val": 0.48308739663530076,
+      "loss": 0.7024752660231157
+    },
+    {
+      "stage": "train",
+      "epoch": 9,
+      "val": 0.4783112346735101,
+      "loss": 0.6965333548459139
+    },
+    {
+      "stage": "train",
+      "epoch": 10,
+      "val": 0.5403835186769319,
+      "loss": 0.6943814646114003
+    },
+    {
+      "stage": "train",
+      "epoch": 11,
+      "val": 0.5547476475620188,
+      "loss": 0.6960009824145924
+    }
+  ]
+}

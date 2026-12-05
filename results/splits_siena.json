@@ -1,0 +1,27 @@
+{
+  "dataset": "siena",
+  "seed": 0,
+  "classes": [
+    "non-seizure",
+    "seizure"
+  ],
+  "n": {
+    "train": 74512,
+    "val": 8279,
+    "test": 18729
+  },
+  "per_class": {
+    "train": [
+      74045,
+      467
+    ],
+    "val": [
+      8227,
+      52
+    ],
+    "test": [
+      18597,
+      132
+    ]
+  }
+}

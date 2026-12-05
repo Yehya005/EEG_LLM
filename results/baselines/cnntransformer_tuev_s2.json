@@ -1,0 +1,219 @@
+{
+  "model": "cnntransformer",
+  "dataset": "tuev",
+  "seed": 2,
+  "params": 3155686,
+  "params_backbone": 3155686,
+  "class_weights": false,
+  "protocol": "trained from scratch (authors' recipe)",
+  "recipe": {
+    "view": "biot",
+    "stages": [
+      {
+        "name": "train",
+        "opt": "adam",
+        "lr": 0.001,
+        "wd": 1e-05,
+        "batch": 256,
+        "epochs": 50,
+        "warmup": 0,
+        "warmup_kind": "linear",
+        "sched": "cosine",
+        "patience": 8,
+        "trainable": "all",
+        "mixup": false,
+        "clip": 1.0
+      }
+    ]
+  },
+  "selection": "val balanced accuracy",
+  "threshold": 0.5,
+  "best_stage": "train",
+  "best_epoch": 6,
+  "best_val": 0.5078362977555657,
+  "n": {
+    "train": 75621,
+    "val": 8311,
+    "test": 29421
+  },
+  "classes": [
+    "spsw",
+    "gped",
+    "pled",
+    "eyem",
+    "artf",
+    "bckg"
+  ],
+  "metrics": {
+    "accuracy": 0.6616022568913361,
+    "balanced_accuracy": 0.4122838838633978,
+    "cohen_kappa": 0.3355903001063977,
+    "f1_weighted": 0.65459773368218,
+    "f1_macro": 0.3603211756971052
+  },
+  "metrics_thr05": null,
+  "ci95": {
+    "accuracy": [
+      0.6562990720913633,
+      0.6669385812854763
+    ],
+    "balanced_accuracy": [
+      0.40092000361748964,
+      0.4226992958638019
+    ],
+    "cohen_kappa": [
+      0.3266168396594334,
+      0.34442240094504684
+    ],
+    "f1_weighted": [
+      0.6485037176265659,
+      0.6604494556099535
+    ],
+    "f1_macro": [
+      0.3521655480717342,
+      0.36762486840885605
+    ]
+  },
+  "confusion": [
+    [
+      44,
+      224,
+      37,
+      80,
+      0,
+      182
+    ],
+    [
+      165,
+      1168,
+      592,
+      41,
+      162,
+      2549
+    ],
+    [
+      149,
+      374,
+      375,
+      295,
+      119,
+      686
+    ],
+    [
+      0,
+      5,
+      6,
+      163,
+      43,
+      112
+    ],
+    [
+      1,
+      9,
+      47,
+      30,
+      1394,
+      723
+    ],
+    [
+      226,
+      224,
+      897,
+      748,
+      1230,
+      16321
+    ]
+  ],
+  "history": [
+    {
+      "stage": "train",
+      "epoch": 0,
+      "val": 0.4218968497509959,
+      "loss": 0.4037530932891167
+    },
+    {
+      "stage": "train",
+      "epoch": 1,
+      "val": 0.3871686401373176,
+      "loss": 0.2282765222302938
+    },
+    {
+      "stage": "train",
+      "epoch": 2,
+      "val": 0.3664357802664962,
+      "loss": 0.18957568826311727
+    },
+    {
+      "stage": "train",
+      "epoch": 3,
+      "val": 0.3710989317188851,
+      "loss": 0.1690870561337067
+    },
+    {
+      "stage": "train",
+      "epoch": 4,
+      "val": 0.3492620419251324,
+      "loss": 0.158328263486846
+    },
+    {
+      "stage": "train",
+      "epoch": 5,
+      "val": 0.46935488150261245,
+      "loss": 0.14535574146499067
+    },
+    {
+      "stage": "train",
+      "epoch": 6,
+      "val": 0.5078362977555657,
+      "loss": 0.13697776198387146
+    },
+    {
+      "stage": "train",
+      "epoch": 7,
+      "val": 0.4417977839977108,
+      "loss": 0.1244353267853543
+    },
+    {
+      "stage": "train",
+      "epoch": 8,
+      "val": 0.4699696853808611,
+      "loss": 0.12354141678345405
+    },
+    {
+      "stage": "train",
+      "epoch": 9,
+      "val": 0.46309881545749293,
+      "loss": 0.11576851577324382
+    },
+    {
+      "stage": "train",
+      "epoch": 10,
+      "val": 0.4088282513753559,
+      "loss": 0.10978042903845593
+    },
+    {
+      "stage": "train",
+      "epoch": 11,
+      "val": 0.44985889142749214,
+      "loss": 0.10440523298615116
+    },
+    {
+      "stage": "train",
+      "epoch": 12,
+      "val": 0.3818654077974033,
+      "loss": 0.10066738283356368
+    },
+    {
+      "stage": "train",
+      "epoch": 13,
+      "val": 0.4591741225442422,
+      "loss": 0.09870740311630702
+    },
+    {
+      "stage": "train",
+      "epoch": 14,
+      "val": 0.48972483935371375,
+      "loss": 0.0921179697548939
+    }
+  ]
+}

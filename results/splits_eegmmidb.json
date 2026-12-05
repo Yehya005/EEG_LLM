@@ -1,0 +1,27 @@
+{
+  "dataset": "eegmmidb",
+  "seed": 0,
+  "classes": [
+    "left_fist",
+    "right_fist"
+  ],
+  "n": {
+    "train": 3014,
+    "val": 335,
+    "test": 792
+  },
+  "per_class": {
+    "train": [
+      1505,
+      1509
+    ],
+    "val": [
+      167,
+      168
+    ],
+    "test": [
+      408,
+      384
+    ]
+  }
+}

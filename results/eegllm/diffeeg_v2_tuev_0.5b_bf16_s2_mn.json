@@ -1,0 +1,168 @@
+{
+  "tag": "diffeeg_v2_tuev_0.5b_bf16_s2_mn",
+  "args": {
+    "encoder": "diffeeg_v2",
+    "task": "tuev",
+    "size": "0.5b",
+    "precision": "bf16",
+    "ptq": "nf4",
+    "seed": 2,
+    "epochs": 2.0,
+    "batch": 32,
+    "lr": 0.0001,
+    "lr_proj": 0.001,
+    "rank": 16,
+    "evals": 8,
+    "match_norm": true,
+    "smoke": false,
+    "variant": "mn"
+  },
+  "llm": "Qwen2.5-0.5B-Instruct",
+  "n": {
+    "train": 20000,
+    "val": 4000,
+    "test": 10000
+  },
+  "lora_params": 8798208,
+  "best_val": 0.32191692450421977,
+  "history": [
+    {
+      "step": 156,
+      "loss": 1.221726894378662,
+      "val": 0.3043017653896678
+    },
+    {
+      "step": 312,
+      "loss": 0.5174629092216492,
+      "val": 0.2721074165286114
+    },
+    {
+      "step": 468,
+      "loss": 0.6327702403068542,
+      "val": 0.29873389102592296
+    },
+    {
+      "step": 625,
+      "loss": 0.6860350370407104,
+      "val": 0.29379915181629973
+    },
+    {
+      "step": 781,
+      "loss": 0.1701207160949707,
+      "val": 0.3072581546680324
+    },
+    {
+      "step": 937,
+      "loss": 0.08203667402267456,
+      "val": 0.32191692450421977
+    },
+    {
+      "step": 1093,
+      "loss": 0.24898235499858856,
+      "val": 0.31869954359574654
+    },
+    {
+      "step": 1250,
+      "loss": 0.30207034945487976,
+      "val": 0.31770448662047707
+    }
+  ],
+  "threshold": 0.5,
+  "probe": {
+    "accuracy": 0.7613,
+    "balanced_accuracy": 0.3490826847883812,
+    "cohen_kappa": 0.48270443853244704,
+    "f1_weighted": 0.7313425341534981,
+    "f1_macro": 0.36300121387554013
+  },
+  "probe_C": 0.1,
+  "conditions": {
+    "real": {
+      "accuracy": 0.6335,
+      "balanced_accuracy": 0.24141052982464783,
+      "cohen_kappa": 0.2504473285349691,
+      "f1_weighted": 0.6209267063324548,
+      "f1_macro": 0.24550135059494158
+    },
+    "noise": {
+      "accuracy": 0.3004,
+      "balanced_accuracy": 0.17129564734146283,
+      "cohen_kappa": 0.002031598909138843,
+      "f1_weighted": 0.35228769934300747,
+      "f1_macro": 0.13880027934242636
+    },
+    "mismatch": {
+      "accuracy": 0.5129,
+      "balanced_accuracy": 0.16980096135039313,
+      "cohen_kappa": 0.003800528593133512,
+      "f1_weighted": 0.4965458954445083,
+      "f1_macro": 0.16644831886313124
+    },
+    "none": {
+      "accuracy": 0.6682,
+      "balanced_accuracy": 0.16666666666666666,
+      "cohen_kappa": 0.0,
+      "f1_weighted": 0.5352970147464332,
+      "f1_macro": 0.13351716420892779
+    },
+    "base_none": {
+      "accuracy": 0.1603,
+      "balanced_accuracy": 0.16666666666666666,
+      "cohen_kappa": 0.0,
+      "f1_weighted": 0.044292148582263206,
+      "f1_macro": 0.0460513085696228
+    }
+  },
+  "primary": "balanced_accuracy",
+  "G": {
+    "noise": 0.07011488248318501,
+    "mismatch": 0.0716095684742547,
+    "none": 0.07474386315798118
+  },
+  "L": -0.10767215496373339,
+  "ptq": {
+    "precision": "nf4",
+    "conditions": {
+      "real": {
+        "accuracy": 0.6341,
+        "balanced_accuracy": 0.24279955784244742,
+        "cohen_kappa": 0.2608163686245537,
+        "f1_weighted": 0.6246049426127929,
+        "f1_macro": 0.24480551523650051
+      },
+      "noise": {
+        "accuracy": 0.277,
+        "balanced_accuracy": 0.17327319153361453,
+        "cohen_kappa": 0.005988089977517985,
+        "f1_weighted": 0.3304101079701216,
+        "f1_macro": 0.13480962710728928
+      },
+      "mismatch": {
+        "accuracy": 0.5072,
+        "balanced_accuracy": 0.170187532397717,
+        "cohen_kappa": 0.004455606608855134,
+        "f1_weighted": 0.49404691286568975,
+        "f1_macro": 0.16627527178561766
+      },
+      "none": {
+        "accuracy": 0.6682,
+        "balanced_accuracy": 0.16666666666666666,
+        "cohen_kappa": 0.0,
+        "f1_weighted": 0.5352970147464332,
+        "f1_macro": 0.13351716420892779
+      },
+      "base_none": {
+        "accuracy": 0.1603,
+        "balanced_accuracy": 0.16666666666666666,
+        "cohen_kappa": 0.0,
+        "f1_weighted": 0.044292148582263206,
+        "f1_macro": 0.0460513085696228
+      }
+    },
+    "G": {
+      "noise": 0.06952636630883288,
+      "mismatch": 0.07261202544473042,
+      "none": 0.07613289117578076
+    }
+  }
+}
