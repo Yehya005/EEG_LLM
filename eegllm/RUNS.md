@@ -88,6 +88,13 @@ EEGLLM_ARGS="--match-norm --epochs 4" bash submit.sh eegllm tuab5s,tuev smol1.7b
 bash submit.sh eegllm_table       # writes results/EEGLLM.md and results/EEGLLM_layers.json
 ```
 
+**Reruns.** Result files are named by configuration, so a rerun overwrites the earlier file. 37 completed runs did so:
+- 1 pilot run (TUAB, 0.5B, seed 0) before batch 1;
+- the 24 bf16 jobs of batch 1, submitted a second time on 16 November with unchanged settings. Every test score matched the first submission to four decimals, so training is deterministic for a fixed seed;
+- the 12 TUEV layer-probe jobs of batch 5B, repeated after the first probe version (fitted on 4,000-item subsets, which gave invalid probes) was replaced by the full-split version.
+
+No rerun changed a training setting. 18 further jobs failed and were resubmitted.
+
 Per-run outputs land in `results/eegllm/<encoder>_<task>_<size>_<precision>_s<seed>[_flags].json`.
 Cached features, LoRA adapters and per-item predictions stay in `store/` (not in git).
 Data: TUH Abnormal (TUAB) and TUH Events (TUEV) require a signed TUH data agreement and are not

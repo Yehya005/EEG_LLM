@@ -47,7 +47,7 @@ Diff-EEG V2 repository.
 | Table 5 (sensitivity) | 1, 2, 3, 4 |
 | Table 6 (cost) | computed from the model configurations, no runs |
 
-Compute: 304 Slurm jobs (286 completed, 18 failed and resubmitted) on A100 GPUs (MIG 3g.20gb slices; full A100 for 7B in bf16), 161 GPU-hours in total. Reruns of a configuration overwrite its result file, so `results/eegllm/` holds 200 distinct runs.
+Compute: 304 Slurm jobs (286 completed, 18 failed and resubmitted) on A100 GPUs (MIG 3g.20gb slices; full A100 for 7B in bf16), 161 GPU-hours in total. `results/eegllm/` holds 200 distinct runs: 37 completed runs repeated a configuration and overwrote its file (1 pilot run; 24 bf16 first-grid jobs submitted twice with unchanged settings, which reproduced every test score to four decimals; 12 TUEV layer-probe runs repeated after the probe was moved from 4,000-item subsets to the full splits). No rerun changed a training setting.
 
 ---
 
